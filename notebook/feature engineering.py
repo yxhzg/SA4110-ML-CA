@@ -83,7 +83,7 @@ print(pd.crosstab(
     df_clean['Rating'],
     df_clean['Recommended IND']
 ))
-'''
+
 features = [ 'Age',
     'Rating',
     'Recommended IND',
@@ -98,7 +98,7 @@ plt.show()
 correlation_matrix = df_clean[features].corr()
 sns.heatmap(data = correlation_matrix,annot = True,cmap = "GnBu")
 plt.show()
-'''
+
 
 print(df_clean['Department Name'].value_counts())
 encoder = OneHotEncoder(sparse_output=False)
@@ -158,3 +158,8 @@ binning_version.to_csv(r"C:\Users\ASUS\PycharmProjects\SA4110\CAproject\data\bin
 clean_version = pd.concat([df_clean[["Age","Rating"]],department_df],axis=1)
 clean_version.to_csv(r"C:\Users\ASUS\PycharmProjects\SA4110\CAproject\data\clean_version.csv",
     index=False)
+
+df_clean.to_csv(
+    output_dir / "original_cleaned.csv",
+    index=False
+)
